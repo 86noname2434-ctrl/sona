@@ -99,7 +99,7 @@ class MainActivity : AppCompatActivity() {
         fun isAndroidStandalone(): Boolean = true
 
         @JavascriptInterface
-        fun getAppVersion(): String = "1.7.0"
+        fun getAppVersion(): String = "1.7.1"
 
         @JavascriptInterface
         fun httpGet(urlStr: String, headersJson: String = "{}"): String {

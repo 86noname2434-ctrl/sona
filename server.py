@@ -651,7 +651,7 @@ _BOOT_FILES = [ROOT_DIR / "server.py", ROOT_DIR / "metadata_engine.py", STATIC_D
 _BOOT_MTIME = max((f.stat().st_mtime for f in _BOOT_FILES if f.exists()), default=0.0)
 
 
-APP_VERSION = "1.7.0"
+APP_VERSION = "1.7.1"
 UPDATE_MANIFEST_URL = "https://86noname2434-ctrl.github.io/sona/version.json"
 
 
@@ -1421,7 +1421,16 @@ async def _run_download_job(job_id: str, req: DownloadRequest) -> None:
             "noplaylist": True,
         }
         with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(req.url, download=True)
+            try:
+                info = ydl.extract_info(req.url, download=True)
+            except Exception as dl_err:
+                err_s = str(dl_err).lower()
+                is_yt = "youtube.com" in req.url or "youtu.be" in req.url
+                if is_yt and ("not a bot" in err_s or "sign in" in err_s) and (req.title or req.artist):
+                    sc_q = f"scsearch1:{req.artist} {req.title}".strip()
+                    info = ydl.extract_info(sc_q, download=True)
+                else:
+                    raise
             if "entries" in info and info["entries"]:
                 info = info["entries"][0]
             filename = ydl.prepare_filename(info)

@@ -1,6 +1,6 @@
 {
-  "version": "1.7.0",
-  "notes": "Исправлены «Табачка», «Оттенки», защита от ложных срабатываний Shazam и полная проверка всех функций (v1.7.0)",
+  "version": "1.7.1",
+  "notes": "Резервное скачивание через SoundCloud, если YouTube требует вход (v1.7.1)",
   "apk_url": "https://86noname2434-ctrl.github.io/sona/Sona.apk",
   "pc_url": "https://86noname2434-ctrl.github.io/sona/Sona-PC.zip"
 }

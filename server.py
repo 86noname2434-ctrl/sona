@@ -649,7 +649,7 @@ _BOOT_FILES = [ROOT_DIR / "server.py", ROOT_DIR / "metadata_engine.py", STATIC_D
 _BOOT_MTIME = max((f.stat().st_mtime for f in _BOOT_FILES if f.exists()), default=0.0)
 
 
-APP_VERSION = "1.6.5"
+APP_VERSION = "1.6.6"
 UPDATE_MANIFEST_URL = "https://86noname2434-ctrl.github.io/sona/version.json"
 
 

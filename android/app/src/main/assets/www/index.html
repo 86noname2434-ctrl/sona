@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
@@ -9,13 +9,13 @@
   <meta name="apple-mobile-web-app-title" content="Sona" />
   <meta name="format-detection" content="telephone=no" />
   <title>Sona — Музыкальный плеер</title>
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" href="/static/icons/favicon.ico" />
-  <link rel="apple-touch-icon" href="/static/icons/icon-192.png" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icons/favicon.ico" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bad+Script&family=Caveat:wght@500;700&family=Comfortaa:wght@400;600;700&family=Cormorant+Garamond:wght@500;700&family=Jura:wght@400;600;700&family=Lobster&family=Manrope:wght@400;600;700&family=Marck+Script&family=Montserrat:wght@400;600;700&family=Neucha&family=Oswald:wght@400;600&family=Pacifico&family=Playfair+Display:wght@500;700&family=Poiret+One&family=Rubik:wght@400;600;700&family=Russo+One&display=swap" />
-  <link rel="stylesheet" href="/static/styles.css?v=15" />
+  <link rel="stylesheet" href="./styles.css?v=15" />
 </head>
 <body>
   <div class="ambient-bg">
@@ -28,7 +28,7 @@
     <!-- Desktop Sidebar -->
     <aside class="sidebar">
       <div class="brand">
-        <img src="/static/icons/icon-192.png" alt="Sona" class="brand-icon" />
+        <img src="./icons/icon-192.png" alt="Sona" class="brand-icon" />
         <div class="brand-text">
           <span class="brand-name">Sona</span>
           <span class="brand-sub">Audio Player</span>
@@ -69,7 +69,7 @@
       <!-- Mobile Header -->
       <header class="mobile-header">
         <div class="brand-mini">
-          <img src="/static/icons/icon-192.png" alt="Sona" />
+          <img src="./icons/icon-192.png" alt="Sona" />
           <span>Sona</span>
         </div>
         <label class="mobile-upload-btn" for="file-input" title="Загрузить трек">
@@ -442,7 +442,8 @@
   </div>
 
   <audio id="audio-el" preload="metadata"></audio>
-  <script src="/static/standalone.js?v=1"></script>
-  <script src="/static/app.js?v=15"></script>
+  <script src="./standalone.js?v=1"></script>
+  <script src="./app.js?v=15"></script>
 </body>
 </html>
+

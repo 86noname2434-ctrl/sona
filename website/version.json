@@ -1,6 +1,6 @@
 {
-  "version": "1.6.5",
-  "notes": "Исправлено обновление на телефоне (скачивание и установка APK прямо из приложения), зеркало на GitHub Pages",
+  "version": "1.6.6",
+  "notes": "Исправлены пути загрузки ресурсов в Android-приложении (v1.6.6)",
   "apk_url": "https://86noname2434-ctrl.github.io/sona/Sona.apk",
   "pc_url": "https://86noname2434-ctrl.github.io/sona/Sona-PC.zip"
 }

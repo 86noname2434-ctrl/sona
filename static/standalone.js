@@ -1,12 +1,13 @@
 /* Sona Standalone Engine for Android APK & iOS PWA/WebKit (full metadata, search, IndexedDB, native Share) */
 (function () {
+  const isLocalBackend = (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") && window.location.protocol.startsWith("http");
+  if (isLocalBackend) return;
   const isAndroid = typeof window.SonaAndroid !== "undefined";
   const isFile = window.location.protocol === "file:";
   const isCap = window.location.protocol === "capacitor:" || window.location.protocol === "ionic:";
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const isStandalonePwa = Boolean(window.navigator.standalone) || (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
   const isWebApp = window.location.pathname.includes("/app") || window.location.search.includes("standalone=1");
-  if (!isAndroid && !isFile && !isCap && !isIOS && !isStandalonePwa && !isWebApp) return;
+  if (!isAndroid && !isFile && !isCap && !isIOS && !isWebApp) return;
 
   window.SONA_STANDALONE = true;
   const GENIUS_TOKEN = "PJYFAEX4_m_FcRU74x_p9hJPXDoYEICY9I40nmSwEoFbmsy9Hn-5sV47HDS8B-yb";

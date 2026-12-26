@@ -165,6 +165,8 @@ if (trackListEl && !trackListEl.dataset.boundClick) {
   trackListEl.addEventListener("click", (e) => {
     const shareBtn = e.target.closest(".share-track-btn");
     if (shareBtn) {
+      e.preventDefault();
+      e.stopPropagation();
       const tid = shareBtn.dataset.id;
       if (window.SONA_STANDALONE) {
         fetch(`/api/tracks/${encodeURIComponent(tid)}/share`, { method: "POST" });

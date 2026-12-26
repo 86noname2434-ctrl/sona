@@ -1,0 +1,6 @@
+{
+  "version": "1.6.4",
+  "notes": "Сортировка по альбомам и исполнителям, копирование файла в буфер (ПК) и отправка (Android/iOS), iOS PWA-режим, улучшенный транслит и распознавание, убрана QR-связь",
+  "apk_url": "https://sona-music-player.netlify.app/Sona.apk",
+  "pc_url": "https://sona-music-player.netlify.app/Sona-PC.zip"
+}

@@ -1,0 +1,44 @@
+name: Build Sona iOS IPA (Unsigned)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "static/**"
+      - ".github/workflows/build-ios.yml"
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Prepare web assets & Capacitor iOS project
+        run: |
+          mkdir -p ios-build/www
+          cp static/index.html static/styles.css static/app.js static/standalone.js static/manifest.json ios-build/www/
+          cp -r static/icons ios-build/www/
+          sed -i '' 's|/static/|./|g; s|/manifest.json|./manifest.json|g' ios-build/www/index.html
+          cd ios-build
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/ios
+          npx cap init Sona app.sona.player --web-dir www
+          npx cap add ios
+          npx cap sync ios
+
+      - name: Build unsigned IPA
+        run: |
+          cd ios-build/ios/App
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          mkdir -p Payload
+          cp -r build/Release-iphoneos/App.app Payload/ || cp -r ~/Library/Developer/Xcode/DerivedData/*/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r ../../../Sona-iOS-unsigned.ipa Payload
+
+      - name: Upload Sona-iOS-unsigned.ipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: Sona-iOS-unsigned
+          path: Sona-iOS-unsigned.ipa

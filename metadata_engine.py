@@ -2251,7 +2251,8 @@ async def resolve_track_metadata(
                 known_low_set = {_norm_cmp(a) for a in (known_artists or []) if a} | {
                     "автостопом по фазе сна", "кишлак", "cupsize", "madk1d", "lida", "полматери", "семьсот семь", "нервы"
                 }
-                if raw_a_norm and raw_a_norm in known_low_set and shaz_a_norm and raw_a_norm not in shaz_a_norm and shaz_a_norm not in raw_a_norm:
+                raw_a_parts = [_norm_cmp(p) for p in re.split(r"\s*[&,]\s*", raw_artist) if _norm_cmp(p)]
+                if raw_a_norm and (raw_a_norm in known_low_set or any(p in known_low_set for p in raw_a_parts)) and shaz_a_norm and raw_a_norm not in shaz_a_norm and shaz_a_norm not in raw_a_norm:
                     # Shazam matched an unrelated reuploader (e.g. nexizes) for a known artist's unreleased track — keep known artist & original title
                     shaz_res = None
                 else:
@@ -2320,7 +2321,7 @@ async def resolve_track_metadata(
             and not has_cyrillic(raw_title_base)
             and (
                 is_russian_phonetic(raw_title_base)
-                or _norm_cmp(final_artist) in {"cupsize", "кишлак", "автостопом по фазе сна", "lida", "полматери", "madk1d", "рейчи", "bisexual from the village"}
+                or _norm_cmp(final_artist) in {"cupsize", "cupik", "кишлак", "автостопом по фазе сна", "lida", "полматери", "madk1d", "рейчи", "bisexual from the village"}
                 or (not embedded["title"] and (len(raw_title_base.split()) >= 2 or has_cyrillic(final_artist)))
             )
         )

@@ -254,7 +254,9 @@ button, input, select, textarea {
 .main-view::-webkit-scrollbar { width: 6px; }
 .main-view::-webkit-scrollbar-track { background: transparent; }
 .main-view::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--violet), var(--violet-bright));
+  background: linear-gradient(180deg, var(--violet), var(--violet-bright), var(--track-accent, #a855f7), var(--violet));
+  background-size: 100% 240%;
+  animation: sliderIridescentY 4.5s ease-in-out infinite;
   border-radius: 999px;
 }
 .main-view::-webkit-scrollbar-thumb:hover {
@@ -731,10 +733,23 @@ button, input, select, textarea {
 .progress-wrap:hover .progress-track { height: 7px; }
 
 /* Dynamic cover-matched progress bar */
+@keyframes sliderIridescent {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes sliderIridescentY {
+  0% { background-position: 50% 0%; }
+  50% { background-position: 50% 100%; }
+  100% { background-position: 50% 0%; }
+}
+
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--track-accent), var(--track-accent-2));
+  background: linear-gradient(90deg, var(--violet), var(--track-accent), var(--track-accent-2), var(--violet-bright), var(--track-accent));
+  background-size: 250% 100%;
+  animation: sliderIridescent 3.6s ease-in-out infinite;
   box-shadow: 0 0 14px var(--track-accent);
   transition: background 0.6s ease, box-shadow 0.6s ease;
 }

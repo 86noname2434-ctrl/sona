@@ -649,8 +649,8 @@ _BOOT_FILES = [ROOT_DIR / "server.py", ROOT_DIR / "metadata_engine.py", STATIC_D
 _BOOT_MTIME = max((f.stat().st_mtime for f in _BOOT_FILES if f.exists()), default=0.0)
 
 
-APP_VERSION = "1.5.0"
-UPDATE_MANIFEST_URL = "https://sona-music-player.netlify.app/version.json"
+APP_VERSION = "1.6.5"
+UPDATE_MANIFEST_URL = "https://86noname2434-ctrl.github.io/sona/version.json"
 
 
 def _parse_ver(v: str) -> tuple[int, ...]:
@@ -662,8 +662,8 @@ def _parse_ver(v: str) -> tuple[int, ...]:
 async def check_update() -> dict[str, Any]:
     latest = APP_VERSION
     notes = ""
-    apk_url = "https://sona-music-player.netlify.app/Sona.apk"
-    pc_url = "https://sona-music-player.netlify.app/Sona-PC.zip"
+    apk_url = "https://86noname2434-ctrl.github.io/sona/Sona.apk"
+    pc_url = "https://86noname2434-ctrl.github.io/sona/Sona-PC.zip"
     try:
         async with httpx.AsyncClient(timeout=6.0, follow_redirects=True) as client:
             r = await client.get(UPDATE_MANIFEST_URL)

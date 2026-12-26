@@ -11,8 +11,8 @@ android {
         applicationId = "app.sona.player"
         minSdk = 24
         targetSdk = 34
-        versionCode = 7
-        versionName = "1.6.4"
+        versionCode = 8
+        versionName = "1.6.5"
         val sonaUrl = (project.findProperty("SONA_SERVER_URL") as String?) ?: ""
         resValue("string", "default_server_url", sonaUrl)
         ndk {

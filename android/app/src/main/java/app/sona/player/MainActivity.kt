@@ -99,7 +99,7 @@ class MainActivity : AppCompatActivity() {
         fun isAndroidStandalone(): Boolean = true
 
         @JavascriptInterface
-        fun getAppVersion(): String = "1.6.4"
+        fun getAppVersion(): String = "1.6.5"
 
         @JavascriptInterface
         fun httpGet(urlStr: String, headersJson: String = "{}"): String {
@@ -551,6 +551,56 @@ class MainActivity : AppCompatActivity() {
             } catch (_: Exception) {
                 false
             }
+        }
+
+        @JavascriptInterface
+        fun downloadAndInstallApk(apkUrl: String): Boolean {
+            Thread {
+                val urls = listOf(
+                    apkUrl.ifBlank { "https://86noname2434-ctrl.github.io/sona/Sona.apk" },
+                    "https://86noname2434-ctrl.github.io/sona/Sona.apk",
+                    "https://sona-music-player.netlify.app/Sona.apk"
+                ).distinct()
+                var downloaded: File? = null
+                val outDir = File(cacheDir, "shared").apply { mkdirs() }
+                val outFile = File(outDir, "Sona-update.apk")
+                for (u in urls) {
+                    try {
+                        val conn = (URL(u).openConnection() as HttpURLConnection).apply {
+                            instanceFollowRedirects = true
+                            connectTimeout = 15000
+                            readTimeout = 60000
+                            setRequestProperty("User-Agent", "SonaAndroid/1.6")
+                        }
+                        if (conn.responseCode in 200..299) {
+                            conn.inputStream.use { inp ->
+                                outFile.outputStream().use { out -> inp.copyTo(out) }
+                            }
+                            if (outFile.length() > 500_000) {
+                                downloaded = outFile
+                                break
+                            }
+                        }
+                    } catch (_: Exception) {}
+                }
+                runOnUiThread {
+                    if (downloaded != null) {
+                        try {
+                            val apkUri = FileProvider.getUriForFile(this@MainActivity, "${packageName}.fileprovider", downloaded)
+                            val installIntent = Intent(Intent.ACTION_VIEW).apply {
+                                setDataAndType(apkUri, "application/vnd.android.package-archive")
+                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+                            }
+                            startActivity(installIntent)
+                        } catch (e: Exception) {
+                            android.widget.Toast.makeText(this@MainActivity, "Ошибка установки: ${e.message}", android.widget.Toast.LENGTH_LONG).show()
+                        }
+                    } else {
+                        android.widget.Toast.makeText(this@MainActivity, "Не удалось скачать обновление", android.widget.Toast.LENGTH_LONG).show()
+                    }
+                }
+            }.start()
+            return true
         }
     }
 

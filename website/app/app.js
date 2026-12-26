@@ -1378,9 +1378,19 @@ function renderUpdateStatus(info) {
     desc.textContent = `Доступна новая версия ${info.latest_version}${info.notes ? ` — ${info.notes}` : ""}`;
     desc.style.color = "#c4b5fd";
     const isAndroid = /Android/i.test(navigator.userAgent);
-    applyBtn.href = isAndroid ? (info.apk_url || "https://sona-music-player.netlify.app/Sona.apk") : (info.pc_url || "https://sona-music-player.netlify.app/Sona-PC.zip");
+    applyBtn.href = isAndroid ? (info.apk_url || "https://86noname2434-ctrl.github.io/sona/Sona.apk") : (info.pc_url || "https://86noname2434-ctrl.github.io/sona/Sona-PC.zip");
     applyBtn.textContent = `Обновить до ${info.latest_version}`;
     applyBtn.classList.remove("hidden");
+    if (!applyBtn.dataset.boundInstall) {
+      applyBtn.dataset.boundInstall = "1";
+      applyBtn.addEventListener("click", (e) => {
+        if (window.SonaAndroid && window.SonaAndroid.downloadAndInstallApk) {
+          e.preventDefault();
+          desc.textContent = "Скачивание обновления...";
+          window.SonaAndroid.downloadAndInstallApk(applyBtn.href);
+        }
+      });
+    }
   } else {
     desc.textContent = `Установлена последняя версия (${info.current_version || "1.5.0"}) • Проверка каждые 5 часов`;
     desc.style.color = "";

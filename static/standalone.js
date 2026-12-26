@@ -1450,15 +1450,32 @@
     }
 
     if (url === "/api/check-update") {
-      const cur = (isAndroid && window.SonaAndroid.getAppVersion && window.SonaAndroid.getAppVersion()) || "1.5.0";
-      try {
-        const r = await nativeGet("https://sona-music-player.netlify.app/version.json");
-        if (r.ok) {
-          const data = JSON.parse(r.text);
-          const latest = data.version || cur;
-          return jsonResp({ current_version: cur, latest_version: latest, has_update: latest !== cur, notes: data.notes || "", apk_url: data.apk_url || "https://sona-music-player.netlify.app/Sona.apk" });
+      const cur = (isAndroid && window.SonaAndroid.getAppVersion && window.SonaAndroid.getAppVersion()) || "1.6.5";
+      const parseVer = (v) => String(v || "0").split(".").map((n) => parseInt(n, 10) || 0);
+      const isNewer = (a, b) => {
+        const pa = parseVer(a), pb = parseVer(b);
+        for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+          if ((pa[i] || 0) !== (pb[i] || 0)) return (pa[i] || 0) > (pb[i] || 0);
         }
-      } catch {}
+        return false;
+      };
+      for (const mUrl of ["https://86noname2434-ctrl.github.io/sona/version.json", "https://sona-music-player.netlify.app/version.json"]) {
+        try {
+          const r = await nativeGet(mUrl);
+          if (r.ok) {
+            const data = JSON.parse(r.text);
+            const latest = data.version || cur;
+            return jsonResp({
+              current_version: cur,
+              latest_version: latest,
+              has_update: isNewer(latest, cur),
+              notes: data.notes || "",
+              apk_url: data.apk_url || "https://86noname2434-ctrl.github.io/sona/Sona.apk",
+              pc_url: data.pc_url || "https://86noname2434-ctrl.github.io/sona/Sona-PC.zip",
+            });
+          }
+        } catch {}
+      }
       return jsonResp({ current_version: cur, latest_version: cur, has_update: false });
     }
 

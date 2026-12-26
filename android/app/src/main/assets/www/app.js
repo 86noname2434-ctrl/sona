@@ -515,7 +515,11 @@ async function playTrackAt(index) {
   }
   audio.play().catch(() => {});
   updateNowPlayingUI(track);
-  renderTracks();
+  if (trackListEl) {
+    trackListEl.querySelectorAll(".track-row.playing").forEach((el) => el.classList.remove("playing"));
+    const activeRow = trackListEl.querySelector(`.track-row[data-id="${CSS.escape(track.id)}"]`);
+    if (activeRow) activeRow.classList.add("playing");
+  }
 }
 
 function togglePlay() {

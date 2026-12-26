@@ -1,6 +1,6 @@
 {
-  "version": "1.6.7",
-  "notes": "Исправлено отображение медиатеки в ПК-приложении (v1.6.7)",
+  "version": "1.6.8",
+  "notes": "Исправлена прокрутка медиатеки при нажатии на песню и распознавание новых песен (v1.6.8)",
   "apk_url": "https://86noname2434-ctrl.github.io/sona/Sona.apk",
   "pc_url": "https://86noname2434-ctrl.github.io/sona/Sona-PC.zip"
 }

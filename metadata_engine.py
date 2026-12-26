@@ -84,7 +84,7 @@ _NOISE_PATTERNS = [
     r"(?<!\S)@[a-zA-Z0-9_]{3,}\b",
     r"\((?:official|lyric|audio|video|hd|hq|320\s*kbps|128\s*kbps|mp3|flac|remix|prod\.?[^)]*|[^)]*\.(?:com|ru|net|org|su|fm|cc|me)|[^)]*перезали\w*[^)]*)\)",
     r"\[(?:official|lyric|audio|video|hd|hq|320\s*kbps|mp3|flac|[^]]*\.(?:com|ru|net|org|su|fm|cc|me)|muzofond|drivemusic|zaycev|hitmo|[^]]*перезали\w*[^]]*)\]",
-    r"\b(?:320kbps|128kbps|mp3|zaycev\.net|muzrom\.com|skysound\.cc|themp3\.info|mp3\.mn|rilds\.com|hitmo\.top|muzofond|hitmo|kissvk|drivemusic|soundcloud|full|maleckigod)\b",
+    r"\b(?:320kbps|128kbps|mp3|zaycev\.net|muzrom\.com|skysound\.cc|themp3\.info|mp3\.mn|rilds\.com|hitmo\.top|muzofond|hitmo|kissvk|drivemusic|soundcloud|full|maleckigod|inst)\b",
     r"\bперезали(?:то|т|в|тый|тая|тые|вать)?\b",
     r"\bperezali(?:to|t|v|tyy|taya|tye|vat)?\b",
     r"\bre-?upload(?:ed|songs)?\b",

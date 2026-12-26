@@ -1409,8 +1409,11 @@ async function checkForUpdates(force = false) {
   const cachedRaw = localStorage.getItem("sona_cached_update");
   if (!force && Date.now() - lastAt < UPDATE_INTERVAL_MS && cachedRaw) {
     try {
-      renderUpdateStatus(JSON.parse(cachedRaw));
-      return;
+      const cached = JSON.parse(cachedRaw);
+      if (!cached.has_update) {
+        renderUpdateStatus(cached);
+        return;
+      }
     } catch {}
   }
   const desc = document.getElementById("update-status-desc");

@@ -1,6 +1,6 @@
 {
-  "version": "1.7.1",
-  "notes": "Резервное скачивание через SoundCloud, если YouTube требует вход (v1.7.1)",
+  "version": "1.7.2",
+  "notes": "Исправлен кэш проверки обновлений после установки новой версии (v1.7.2)",
   "apk_url": "https://86noname2434-ctrl.github.io/sona/Sona.apk",
   "pc_url": "https://86noname2434-ctrl.github.io/sona/Sona-PC.zip"
 }

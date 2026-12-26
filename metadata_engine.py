@@ -2320,7 +2320,7 @@ async def resolve_track_metadata(
             and not has_cyrillic(raw_title_base)
             and (
                 is_russian_phonetic(raw_title_base)
-                or _norm_cmp(final_artist) in {"cupsize", "кишлак", "автостопом по фазе сна", "lida", "полматери", "madk1d", "рейчи"}
+                or _norm_cmp(final_artist) in {"cupsize", "кишлак", "автостопом по фазе сна", "lida", "полматери", "madk1d", "рейчи", "bisexual from the village"}
                 or (not embedded["title"] and (len(raw_title_base.split()) >= 2 or has_cyrillic(final_artist)))
             )
         )

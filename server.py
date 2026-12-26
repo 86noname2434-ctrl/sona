@@ -26,6 +26,7 @@ from metadata_engine import (
     _clean_tag_text,
     _expand_abbreviated_artist,
     _is_acronym_match,
+    _norm_cmp,
     _split_artist_title,
     fetch_lyrics,
     format_title_case,
